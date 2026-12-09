@@ -4,6 +4,7 @@ import { Button } from "./ui/button";
 import { useContext, useState } from "react";
 import { Menu, SquareMenu } from "lucide-react";
 import { AuthContext } from "@/_store/auth/AuthContext";
+import { brand } from "@/_brand";
 
 const navItems = [
   { label: "Loja", href: "/" },
@@ -23,14 +24,14 @@ const HeaderComponent = () => {
             className="flex h-full flex-none items-center justify-center transition-transform duration-300 hover:animate-float"
           >
             <Image
-              src="/light-logo-noname.png"
+              src={brand.logo.light}
               alt="Logo da Loja (versão clara)"
               width={50}
               height={50}
               className="block dark:hidden"
             />
             <Image
-              src="/dark-logo-noname.png"
+              src={brand.logo.dark}
               alt="Logo da Loja (versão escura)"
               width={50}
               height={50}

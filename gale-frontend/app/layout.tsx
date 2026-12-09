@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Roboto } from "next/font/google";
 import "./globals.css";
+import { brand, brandCss } from "./_brand";
 import { ProductProvider } from "./_store/products/ProductContext";
 import { Toaster } from "./_components/ui/sonner";
 import { AuthProvider } from "./_store/auth/AuthContext";
@@ -19,8 +20,8 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Galé - Disk bebidas",
-  description: "Created By Gabriel Jalles Ferreira Mota",
+  title: brand.title,
+  description: brand.description,
 };
 
 export default function RootLayout({
@@ -30,6 +31,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        {/* Cores da marca ativa por cima das de globals.css. */}
+        <style dangerouslySetInnerHTML={{ __html: brandCss() }} />
+      </head>
       {/* Sem overflow-hidden aqui: ele travava a rolagem de toda página
           que cresce além da tela (checkout, minha conta, vitrine). As
           telas do admin não dependem disso — cada uma monta o próprio

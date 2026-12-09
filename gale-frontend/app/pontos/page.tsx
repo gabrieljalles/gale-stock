@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { getPointsRules, PointsPublicRules } from "@/api/points";
 import { formatCurrency } from "@/_utils/formatCurrency";
+import { brand } from "@/_brand";
 
 /** Número que o cliente precisa enxergar de longe. Cor é o que separa regra de detalhe. */
 const Highlight = ({
@@ -195,12 +196,12 @@ const PointsRulesPage = () => {
           </Link>
           <div className="ml-auto flex items-center gap-2">
             <Image
-              src="/light-logo-noname.png"
-              alt="Galé"
+              src={brand.logo.light}
+              alt={brand.name}
               width={30}
               height={30}
             />
-            <span className="font-bold text-primary">Galé</span>
+            <span className="font-bold text-primary">{brand.name}</span>
           </div>
         </div>
       </header>
@@ -218,7 +219,7 @@ const PointsRulesPage = () => {
         <section className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm sm:p-8">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
             <Sparkles className="h-3.5 w-3.5" />
-            Programa de pontos Galé
+            {brand.pointsProgramName}
           </span>
           <h1 className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">
             Compre, acumule e pague menos na próxima

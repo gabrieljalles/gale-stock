@@ -25,6 +25,7 @@ import { ReportsModule } from './reports/reports.module';
 import { FinanceModule } from './finance/finance.module';
 import { PointsModule } from './points/points.module';
 import { ScheduleModule } from '@nestjs/schedule';
+import { getBrand } from './brand';
 
 @Module({
   imports: [
@@ -40,7 +41,7 @@ import { ScheduleModule } from '@nestjs/schedule';
         },
       },
       defaults: {
-        from: '🍻Galé - Delivery de bebidas🍻',
+        from: getBrand().mailFrom,
       },
       template: {
         dir: join(process.cwd(), 'src', 'templates'),

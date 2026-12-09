@@ -1,3 +1,5 @@
+import { getBrand } from 'src/brand';
+
 /**
  * Configuração de fábrica do programa de pontos.
  *
@@ -38,20 +40,26 @@ export const DEFAULT_POINTS_SETTINGS = {
   maxCashbackPercent: 4,
 } as const;
 
-export const DEFAULT_POINTS_TIERS = [
-  { level: 0, name: 'Recruta dos Cervejeiros', multiplier: 0.99, minActiveAffiliates: 0 },
-  { level: 1, name: 'Aprendiz da Taberna', multiplier: 1, minActiveAffiliates: 1 },
-  { level: 2, name: 'Sommelier de Lúpulo', multiplier: 1.2, minActiveAffiliates: 3 },
-  { level: 3, name: 'Mestre Cervejeiro', multiplier: 1.4, minActiveAffiliates: 10 },
-  { level: 4, name: 'Guardião do Barril', multiplier: 1.5, minActiveAffiliates: 20 },
-  { level: 5, name: 'Barão do Malte', multiplier: 1.6, minActiveAffiliates: 30 },
-  {
-    level: 6,
-    name: 'Comandante de uma Legião de Cervejeiros',
-    multiplier: 2,
-    minActiveAffiliates: 50,
-  },
+// Degraus de fábrica: multiplicador e meta de amigos ativos são regra do
+// sistema; os NOMES vêm da marca (os da Galé são temáticos de cerveja).
+const DEFAULT_TIER_STEPS = [
+  { level: 0, multiplier: 0.99, minActiveAffiliates: 0 },
+  { level: 1, multiplier: 1, minActiveAffiliates: 1 },
+  { level: 2, multiplier: 1.2, minActiveAffiliates: 3 },
+  { level: 3, multiplier: 1.4, minActiveAffiliates: 10 },
+  { level: 4, multiplier: 1.5, minActiveAffiliates: 20 },
+  { level: 5, multiplier: 1.6, minActiveAffiliates: 30 },
+  { level: 6, multiplier: 2, minActiveAffiliates: 50 },
 ];
+
+/** Tiers de fábrica com os nomes da marca desta instalação. */
+export function defaultPointsTiers() {
+  const names = getBrand().tierNames;
+  return DEFAULT_TIER_STEPS.map((step) => ({
+    ...step,
+    name: names[step.level],
+  }));
+}
 
 /**
  * Profundidade máxima da árvore de indicação que pontua.

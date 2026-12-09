@@ -70,6 +70,20 @@
   /* Roxo */
   --color-purple-600: #9333ea;
 
+  /* Destaque da marca (classes amber-*). Estes são os da Galé; a marca
+     ativa (app/_brand) sobrescreve estes valores e os de bg/primary/
+     secondary pelo <style> do layout raiz. */
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+
   /* Barra de rolagem */
   --color-scrollbar-thumb: rgba(0, 0, 0, 0.25);
   --color-scrollbar-thumb-hover: rgba(0, 0, 0, 0.4);

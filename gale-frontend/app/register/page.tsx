@@ -38,6 +38,7 @@ import RegistrationSuccessDialog from "./_components/success-registration-dialog
 import { IterationCw, Share2 } from "lucide-react";
 import axios from "axios";
 import { describeReferralCode } from "@/api/points";
+import { brand } from "@/_brand";
 
 type RegisterFormInputs = z.infer<typeof registerSchema>;
 
@@ -128,7 +129,8 @@ const RegisterForm: React.FC = () => {
             <p className="text-[11px] leading-snug text-amber-900">
               {sponsorName ? (
                 <>
-                  <strong>{sponsorName}</strong> te convidou para o Galé.
+                  <strong>{sponsorName}</strong> te convidou para a loja{" "}
+                  {brand.name}.
                 </>
               ) : (
                 <>Você chegou por um convite.</>

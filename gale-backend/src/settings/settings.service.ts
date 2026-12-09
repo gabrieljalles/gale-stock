@@ -10,6 +10,7 @@ import {
   nextTransition,
 } from 'src/utils/store-hours.utils';
 import { UpdateScheduleDto } from './dto/update-schedule.dto';
+import { getBrand } from 'src/brand';
 
 // Grade padrão de quem nunca configurou nada: aberta todo dia, 8h às 22h.
 const DEFAULT_SCHEDULE: DaySchedule[] = Array.from({ length: 7 }, (_, weekday) => ({
@@ -34,8 +35,6 @@ const DEFAULT_SETTINGS = {
   freightPrice: 5,
   deliveryEnabled: true,
   oneManArmyMode: false,
-  city: 'Ituiutaba',
-  state: 'MG',
   creditCardFeePercent: 0,
   debitCardFeePercent: 0,
   pixFeePercent: 0,
@@ -54,7 +53,16 @@ export class SettingsService {
 
   async getSettings() {
     const settings = await this.repository.get();
-    return settings ?? { id: 1, ...DEFAULT_SETTINGS, updatedAt: new Date() };
+    if (settings) return settings;
+    // Cidade e UF de quem nunca salvou Configurações vêm da marca.
+    const { defaultCity, defaultState } = getBrand();
+    return {
+      id: 1,
+      ...DEFAULT_SETTINGS,
+      city: defaultCity,
+      state: defaultState,
+      updatedAt: new Date(),
+    };
   }
 
   async updateSettings(dto: UpdateSettingsDto, requesterId?: string) {

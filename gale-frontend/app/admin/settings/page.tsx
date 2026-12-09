@@ -18,6 +18,7 @@ import { getPointsConfig } from "@/api/points";
 import { isAxiosError } from "axios";
 import StoreStatusToggle from "../_components/StoreStatusToggle";
 import WeeklyScheduleEditor from "./_components/WeeklyScheduleEditor";
+import { brand } from "@/_brand";
 
 const SettingsPage = () => {
   const { user } = useContext(AuthContext);
@@ -33,7 +34,7 @@ const SettingsPage = () => {
   const [freightPrice, setFreightPrice] = useState("5");
   const [deliveryEnabled, setDeliveryEnabled] = useState(true);
   const [oneManArmyMode, setOneManArmyMode] = useState(false);
-  const [city, setCity] = useState("Ituiutaba");
+  const [city, setCity] = useState(brand.defaultCity);
   const [state, setState] = useState("MG");
   const [creditCardFeePercent, setCreditCardFeePercent] = useState("0");
   const [debitCardFeePercent, setDebitCardFeePercent] = useState("0");
@@ -459,7 +460,7 @@ const SettingsPage = () => {
                         id="city"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        placeholder="Ituiutaba"
+                        placeholder={brand.defaultCity || "Sua cidade"}
                       />
                     </div>
                     <div className="space-y-2">

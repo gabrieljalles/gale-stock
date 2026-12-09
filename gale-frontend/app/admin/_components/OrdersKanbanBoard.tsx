@@ -44,6 +44,7 @@ import {
 import { getDeliveryMen, DeliveryMan } from "@/api/user";
 import { getSettings, SiteSettings } from "@/api/settings";
 import { STATUS_COLORS, STATUS_LABELS } from "./DeliveryMap";
+import { brand } from "@/_brand";
 
 // Leaflet só roda no navegador (usa window), então o mapa entra por import
 // dinâmico sem SSR.
@@ -491,7 +492,7 @@ const OrdersKanbanBoard = ({
     ? COLUMNS.filter((column) => columns.includes(column.status))
     : COLUMNS;
 
-  const city = settings?.city ?? "Ituiutaba";
+  const city = settings?.city ?? brand.defaultCity;
   const state = settings?.state ?? "MG";
 
   // "A caminho" muda de perspectiva: em vez de uma lista solta, os pedidos

@@ -9,7 +9,7 @@ import { PointsRepository } from './points.repository';
 import { Prisma, PointsEntryType, TransactionType } from '@prisma/client';
 import {
   DEFAULT_POINTS_SETTINGS,
-  DEFAULT_POINTS_TIERS,
+  defaultPointsTiers,
   MAX_POINTS_LEVELS,
 } from './points.constants';
 import {
@@ -115,7 +115,7 @@ export class PointsService {
 
   async getTiers(tx?: Prisma.TransactionClient): Promise<PointsTierView[]> {
     const rows = await this.repository.findTiers(tx);
-    if (rows.length === 0) return DEFAULT_POINTS_TIERS.map((tier) => ({ ...tier }));
+    if (rows.length === 0) return defaultPointsTiers();
 
     return rows.map((row) => ({
       level: row.level,
@@ -258,7 +258,7 @@ export class PointsService {
   /** Botão "Restaurar padrão": volta configuração e escada de fábrica. */
   async resetConfig() {
     await this.repository.upsertSettings({ ...DEFAULT_POINTS_SETTINGS });
-    await this.repository.replaceTiers(DEFAULT_POINTS_TIERS.map((tier) => ({ ...tier })));
+    await this.repository.replaceTiers(defaultPointsTiers());
     return this.getConfig();
   }
 

@@ -3,7 +3,17 @@ import { PrismaService } from '../prisma/prisma.service';
 import { UpdateSettingsDto } from './dto/update-settings.dto';
 import { StoreOverride } from '@prisma/client';
 
+import { getBrand } from '../brand';
+
 const SETTINGS_ID = 1;
+
+// A coluna tem "Ituiutaba"/"MG" como default no banco (herança da Galé).
+// Ao criar a linha pela primeira vez entra a cidade da marca; o que vier
+// do formulário continua vencendo, porque é espalhado depois.
+function brandLocation() {
+  const { defaultCity, defaultState } = getBrand();
+  return { city: defaultCity, state: defaultState };
+}
 
 @Injectable()
 export class SettingsRepository {
@@ -18,7 +28,7 @@ export class SettingsRepository {
   async upsert(data: UpdateSettingsDto) {
     return this.prisma.siteSettings.upsert({
       where: { id: SETTINGS_ID },
-      create: { id: SETTINGS_ID, ...data },
+      create: { id: SETTINGS_ID, ...brandLocation(),...data },
       update: data,
     });
   }
@@ -31,7 +41,7 @@ export class SettingsRepository {
   ) {
     return this.prisma.siteSettings.upsert({
       where: { id: SETTINGS_ID },
-      create: { id: SETTINGS_ID, storeOverride, overrideUntil },
+      create: { id: SETTINGS_ID, ...brandLocation(),storeOverride, overrideUntil },
       update: { storeOverride, overrideUntil },
     });
   }

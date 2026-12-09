@@ -14,6 +14,7 @@ import ForgetPasswordDialog from "./_components/forget-password-dialog";
 import { sendPasswordResetEmail } from "@/api/auth";
 import Link from "next/link";
 import { AuthContext } from "@/_store/auth/AuthContext";
+import { brand } from "@/_brand";
 
 type LoginFormInputs = z.infer<typeof loginSchema>;
 
@@ -36,7 +37,7 @@ const LoginPage: React.FC = () => {
     const verified = searchParams.get("verified");
     if (verified === "1") {
       toast.success("E-mail confirmado!", {
-        description: "Seja muito bem vindo a família Galé.",
+        description: brand.welcomeMessage,
       });
       router.replace("/login", { scroll: false });
     }

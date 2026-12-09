@@ -408,7 +408,17 @@ npm install
 npx next dev -p 3001        # NEXT_PUBLIC_API_PORT aponta para a porta do backend
 ```
 
-Variáveis do backend (`gale-backend/.env`): `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRATION`, `FRONT_URL_SITE`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER` e `MAIL_PASS`.
+Variáveis do backend (`gale-backend/.env`): `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRATION`, `FRONT_URL_SITE`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASS` e `BRAND` (opcional, padrão `gale`).
+
+### Outras empresas (white-label)
+
+O sistema pode rodar com a marca de qualquer disk bebidas:
+
+- Nome, logo, cores, contatos e e-mails ficam numa **marca**, escolhida por `BRAND` no backend e `NEXT_PUBLIC_BRAND` no frontend.
+- Toda a operação (preços, horários, estoque, pontos) continua por empresa, no banco de cada uma.
+- A Galé é a marca padrão. O design original também está salvo na tag `design-gale-v1`.
+
+Passo a passo para uma empresa nova: [`docs/nova-marca.md`](docs/nova-marca.md).
 
 ---
 

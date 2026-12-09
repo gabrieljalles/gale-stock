@@ -24,6 +24,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/_components/ui/popover";
+import { brand } from "@/_brand";
 
 const typeLabel = (value: string) =>
   TYPE_ADDRESS_OPTIONS.find((option) => option.value === value)?.label ?? value;
@@ -96,7 +97,7 @@ const StorefrontHeader = ({
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4">
         <Link href="/" className="flex flex-shrink-0 items-center gap-2">
           <Image
-            src="/light-logo-noname.png"
+            src={brand.logo.light}
             alt="Início"
             width={38}
             height={38}
@@ -104,7 +105,7 @@ const StorefrontHeader = ({
             className="transition-transform duration-300 hover:animate-float"
           />
           <span className="hidden text-lg font-bold text-primary sm:block">
-            Galé
+            {brand.name}
           </span>
         </Link>
 

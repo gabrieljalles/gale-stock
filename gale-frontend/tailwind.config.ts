@@ -86,6 +86,21 @@ const config: Config = {
         purple: {
           600: "var(--color-purple-600)",
         },
+        // Escala de destaque da MARCA (vitrine, pontos, convites). Continua
+        // se chamando "amber" pra não reescrever as classes do projeto, mas
+        // a cor vem de app/_brand: cada empresa tem a sua.
+        amber: {
+          50: "var(--color-amber-50)",
+          100: "var(--color-amber-100)",
+          200: "var(--color-amber-200)",
+          300: "var(--color-amber-300)",
+          400: "var(--color-amber-400)",
+          500: "var(--color-amber-500)",
+          600: "var(--color-amber-600)",
+          700: "var(--color-amber-700)",
+          800: "var(--color-amber-800)",
+          900: "var(--color-amber-900)",
+        },
       },
       animation: {
         pop: "pop 300ms ease-out forwards",
